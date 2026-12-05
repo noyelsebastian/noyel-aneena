@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noyel &amp; Aneena</title>
+<meta name="description" content="Betrothal and wedding of Noyel and Aneena, January 2027, Kerala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Parisienne&display=swap">
+<style>
+/* VOICE: tender, unhurried, like the Ivory Minimal invitation card.
+   IDEA: a keepsake album that opens on the two of them, then the days, then a few pages of photos.
+   PICTURE: full-bleed photo of the couple; a live countdown; three photos, one of them a moving clip, right after the celebrations.
+   COLOUR and TYPE: ivory paper, warm ink, rust accent (matches the printed cards); Parisienne + Cormorant Garamond, as on the printed cards.
+   LAYOUT: hero → countdown strip → celebrations (with photos) → RSVP → footer. Single column below 800px. */
+:root {
+  color-scheme: light;
+  --paper: #f4f2ee; --band: #ebe6dd; --rule: #d9c8b8; --ink: #3a3836; --soft: #64574d; --rust: #93553a; --rust-dk: #6a3a25;
+  --white: #fbfaf7; --cream: #f7f3ec; --night: #33302d;
+  --script: "Parisienne", "Snell Roundhand", cursive;
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.55; overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+img, video { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section.band { padding-block: clamp(64px, 9vw, 108px); }
+section.alt { background: var(--band); }
+.eyebrow { font-family: var(--script); font-size: 36px; color: var(--rust); line-height: 1; margin: 0; }
+h2 { margin: 4px 0 0; font-weight: 400; font-size: clamp(28px, 4vw, 38px); letter-spacing: .22em; text-transform: uppercase; line-height: 1.15; text-wrap: balance; }
+.lead { margin: 12px 0 0; color: var(--soft); font-style: italic; font-size: 20px; max-width: 60ch; }
+.center { text-align: center; } .center .lead { margin-inline: auto; }
+.flourish { display: block; width: 120px; height: 14px; margin: 14px auto 0; color: var(--rust); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; max-height: 980px; display: grid; grid-template-rows: auto 1fr auto; color: var(--cream); overflow: hidden; isolation: isolate;
+  padding-top: env(safe-area-inset-top, 0px); background: #2a241d; }
+.hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 54% 14%; filter: saturate(.86) sepia(.08);
+  animation: drift 24s ease-out both; }
+@keyframes drift { from { transform: scale(1.09); } to { transform: scale(1); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(36,28,22,.55) 0%, rgba(36,28,22,.08) 30%, rgba(36,28,22,.12) 55%, rgba(36,28,22,.82) 100%); }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px; padding-block: 18px 0; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+.nav a { text-decoration: none; padding: 10px 2px; opacity: .92; }
+.nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.hero-mid { align-self: end; text-align: center; display: grid; justify-items: center; gap: 4px; padding-block: 30px 26px; }
+.names { font-family: var(--script); font-weight: 400; font-size: clamp(52px, 10.5vw, 112px); line-height: 1.1; margin: 0; text-shadow: 0 2px 22px rgba(0,0,0,.4); }
+.names .amp { font-size: .58em; padding: 0 .1em; }
+.tagline { text-transform: uppercase; letter-spacing: .2em; font-size: clamp(15px, 2.2vw, 20px); text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+.hero .btn { margin-top: 22px; display: inline-block; text-decoration: none; text-transform: uppercase; letter-spacing: .2em; font-size: 13px; padding: 13px 28px; border: 1px solid currentColor; background: rgba(36,28,22,.18); backdrop-filter: blur(3px); }
+.hero .btn:hover { background: var(--cream); color: var(--ink); }
+.hero-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 0 26px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .95; }
+
+/* ---------- countdown ---------- */
+.count-band { background: var(--night); color: var(--cream); padding-block: 30px; }
+.count-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; }
+.count-lbl { font-style: italic; font-size: 19px; color: #e3d3c4; }
+.count-lbl b { font-style: normal; font-weight: 600; color: var(--cream); }
+.clock { display: flex; gap: clamp(14px, 3vw, 30px); }
+.unit { text-align: center; min-width: 54px; }
+.unit b { display: block; font-size: clamp(34px, 5vw, 46px); font-weight: 500; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.unit span { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #cdbfb0; }
+
+/* ---------- celebrations ---------- */
+.fam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 42px; }
+.side { background: var(--white); border: 1px solid var(--rule); padding: 30px 30px 12px; position: relative; }
+.side::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--rule); opacity: .55; pointer-events: none; }
+.side h3 { margin: 0 0 18px; font-weight: 400; font-size: 26px; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+.day { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.date { text-align: center; line-height: 1; }
+.date b { display: block; font-size: 52px; font-weight: 600; color: var(--rust); font-variant-numeric: lining-nums; }
+.date span { display: block; white-space: nowrap; margin-top: 6px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.what h4 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.what .time { margin-top: 4px; font-size: 18px; font-weight: 600; color: var(--rust); letter-spacing: .03em; white-space: nowrap; }
+.what .place { margin: 2px 0 0; color: var(--soft); }
+.what .follow { margin-top: 8px; display: inline-block; font-style: italic; font-size: 16px; padding: 2px 12px; border: 1px solid var(--rule); border-radius: 999px; }
+.dir { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 0; font-size: 16px; color: var(--rust); text-underline-offset: 4px; }
+.dir svg { width: 15px; height: 15px; stroke: currentColor; flex: none; }
+
+/* ---------- photos that follow the celebrations ---------- */
+.strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 48px; height: clamp(300px, 36vw, 440px); }
+.tile { position: relative; overflow: hidden; background: var(--band); border: 0; padding: 0; cursor: zoom-in; }
+.tile img, .tile video { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.tile:hover img, .tile:hover video { transform: scale(1.035); }
+.t-vid { cursor: default; }
+.t-laugh img { object-position: 50% 30%; }
+.t-rings img { object-position: 50% 40%; }
+.t-vid .badge { position: absolute; left: 12px; bottom: 12px; font-size: 13px; font-style: italic; color: var(--cream); background: rgba(36,28,22,.45); padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(3px); }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(28,24,20,.92); display: grid; place-items: center; padding: 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-height: 88vh; max-width: min(1100px, 100%); width: auto; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.lightbox button { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(247,243,236,.5); background: none; color: var(--cream); font-size: 26px; cursor: pointer; }
+
+/* ---------- rsvp ---------- */
+.rsvp-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; margin-top: 36px; align-items: start; }
+.rsvp-note p { margin: 0 0 14px; font-size: 20px; }
+.rsvp-note .by { font-size: clamp(26px, 3vw, 32px); font-style: italic; color: var(--rust); line-height: 1.2; }
+form { background: var(--white); border: 1px solid var(--rule); padding: 28px; display: grid; gap: 20px; }
+.field { display: grid; gap: 6px; }
+.field > label, legend { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--soft); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { margin-bottom: 4px; padding: 0; }
+input[type="text"], input[type="tel"], textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--rule); background: var(--paper); border-radius: 2px; font-size: 18px; }
+input[type="text"]:focus, input[type="tel"]:focus, textarea:focus { border-color: var(--rust); outline: none; }
+textarea { resize: vertical; min-height: 84px; }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--paper); font-size: 17px; min-height: 44px; }
+.choice input { accent-color: var(--rust); width: 17px; height: 17px; margin: 0; }
+.choice label:has(input:checked) { border-color: var(--rust); background: #f3e7df; }
+.events label { border-radius: 4px; width: 100%; justify-content: flex-start; }
+.events small { color: var(--soft); font-size: 15px; margin-left: auto; white-space: nowrap; }
+.count { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--paper); width: max-content; }
+.count button { width: 46px; height: 46px; border: 0; background: none; cursor: pointer; font-size: 22px; color: var(--rust); }
+.count output { min-width: 44px; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.err { color: #9a2f22; font-size: 15px; font-style: italic; margin: 0; }
+.send { justify-self: start; border: 0; background: var(--rust); color: var(--white); padding: 13px 28px; border-radius: 999px; box-shadow: 0 2.5px 0 var(--rust-dk); font-size: 18px; font-weight: 600; cursor: pointer; }
+.thanks { background: var(--white); border: 1px solid var(--rule); padding: 36px 28px; text-align: center; display: grid; gap: 8px; }
+.thanks .eyebrow { font-size: 40px; }
+.thanks p { margin: 0; color: var(--soft); }
+
+footer { position: relative; color: var(--cream); text-align: center; padding-block: 70px 50px; overflow: hidden; isolation: isolate; background: var(--night); }
+footer img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(.7); }
+footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(36,30,26,.72); }
+footer .s { font-family: var(--script); font-size: 46px; line-height: 1; color: #f0d9cb; }
+footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #ddd2c4; }
+
+/* gentle reveal as sections scroll in (only when the script runs) */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 800px) {
+  .fam, .rsvp-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-foot { justify-content: center; text-align: center; }
+  .side { padding: 24px 18px 8px; }
+  .strip { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, clamp(170px, 44vw, 280px)); height: auto; gap: 10px; margin-top: 36px; }
+  .t-vid { grid-column: 1; grid-row: 1 / span 2; }
+  .t-laugh { grid-column: 2; grid-row: 1; } .t-rings { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .hero-img { object-position: 52% 30%; }
+  .hero { max-height: none; }
+  .day { grid-template-columns: 70px minmax(0, 1fr); gap: 14px; }
+  .date b { font-size: 44px; }
+  .count-in { flex-direction: column; gap: 12px; }
+  form { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-img { animation: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  .tile img, .tile video { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="images/hero.jpg" alt="Noyel and Aneena smiling together under the trees, Aneena holding a bouquet of pink and white roses">
+  <nav class="nav wrap" aria-label="Sections">
+    <a href="#celebrations">Celebrations</a><a href="#rsvp">RSVP</a>
+  </nav>
+  <div></div>
+  <div>
+    <div class="hero-mid wrap">
+      <h1 class="names">Noyel <span class="amp">&amp;</span> Aneena</h1>
+      <div class="tagline">are getting married</div>
+      <a class="btn" href="#rsvp">RSVP here</a>
+    </div>
+    <div class="hero-foot wrap">
+      <span>Betrothal &middot; 25 January 2027 &middot; Malom</span>
+      <span>Wedding &middot; 30 January 2027 &middot; Nedumkunnam</span>
+    </div>
+  </div>
+</header>
+
+<div class="count-band" aria-live="off">
+  <div class="wrap count-in">
+    <div class="count-lbl" id="c-lbl">Counting down to the <b>betrothal</b></div>
+    <div class="clock" id="clock">
+      <div class="unit"><b id="c-d">--</b><span>days</span></div>
+      <div class="unit"><b id="c-h">--</b><span>hours</span></div>
+      <div class="unit"><b id="c-m">--</b><span>minutes</span></div>
+      <div class="unit"><b id="c-s">--</b><span>seconds</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="celebrations" aria-labelledby="cel-h">
+    <div class="wrap">
+      <div class="center rv">
+        <p class="eyebrow">Join us</p>
+        <h2 id="cel-h">The celebrations</h2>
+      </div>
+      <div class="fam">
+        <article class="side rv" aria-labelledby="b-side">
+          <h3 id="b-side">Betrothal</h3>
+          <div class="day">
+            <div class="date"><b>24</b><span>Jan &middot; Sun</span></div>
+            <div class="what"><h4>Madhuramveppu</h4><div class="time">7.00 PM</div><p class="place">For the bride, at Aneena's home, Vallikadavu</p>
+              <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=12.3711392%2C75.3511902"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>How to get there</a></div>
+          </div>
+          <div class="day">
+            <div class="date"><b>25</b><span>Jan &middot; Mon</span></div>
+            <div class="what"><h4>Betrothal</h4><div class="time">11.30 AM</div><p class="place">St. George Forane Church, Malom, Vallikadavu</p>
+              <span class="follow">Reception to follow</span><br>
+              <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=St.+George+Forane+Church+Malom+(Syro-Malabar)%2C+Vallikkadavu%2C+Malom%2C+Kerala+671534"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>How to get there</a></div>
+          </div>
+        </article>
+        <article class="side rv" aria-labelledby="w-side">
+          <h3 id="w-side">Wedding</h3>
+          <div class="day">
+            <div class="date"><b>29</b><span>Jan &middot; Fri</span></div>
+            <div class="what"><h4>Madhuramveppu</h4><div class="time">7.00 PM</div><p class="place">For the groom, at Noyel's home, Nethalloor</p>
+              <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=9.5165996%2C76.6409298"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>How to get there</a></div>
+          </div>
+          <div class="day">
+            <div class="date"><b>30</b><span>Jan &middot; Sat</span></div>
+            <div class="what"><h4>Wedding</h4><div class="time">11.00 AM</div><p class="place">St. John the Baptist Forane Church, Nedumkunnam, Kottayam</p>
+              <span class="follow">Reception to follow</span><br>
+              <a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=St.+John+the+Baptist%27s+Syro+Malabar+Forane+Church%2C+Nedumkunnam%2C+Kerala+686542"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>How to get there</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="strip rv" aria-label="A few photos of us">
+        <button type="button" class="tile t-laugh" data-full="images/laugh.jpg"><img src="images/laugh.jpg" alt="Noyel and Aneena laughing in a hug, holding roses" loading="lazy"></button>
+        <div class="tile t-vid">
+          <video id="clip" src="images/moment.mp4" poster="images/moment.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A short clip of Noyel and Aneena smiling at each other"></video>
+        </div>
+        <button type="button" class="tile t-rings" data-full="images/rings.jpg"><img src="images/rings.jpg" alt="Aneena's hand with her ring, resting on Noyel's arm, with a bouquet" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band alt" id="rsvp" aria-labelledby="rs-h">
+    <div class="wrap">
+      <div class="center rv">
+        <p class="eyebrow">Kindly reply</p>
+        <h2 id="rs-h">RSVP</h2>
+      </div>
+      <div class="rsvp-grid">
+        <div class="rsvp-note rv">
+          <p class="by">Please reply by 15&nbsp;January&nbsp;2027.</p>
+          <p>Let us know which celebrations you can join. It takes less than a minute.</p>
+        </div>
+        <div id="rsvp-box" class="rv">
+          <form id="rsvp-form" novalidate>
+            <div class="field"><label for="r-name">Your name</label><input type="text" id="r-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="r-phone">Phone or WhatsApp number</label><input type="tel" id="r-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+            <fieldset>
+              <legend>Will you join us?</legend>
+              <div class="choice">
+                <label><input type="radio" name="coming" id="r-yes" value="Yes" checked> Yes, gladly</label>
+                <label><input type="radio" name="coming" id="r-no" value="No"> Sorry, can't make it</label>
+              </div>
+            </fieldset>
+            <fieldset id="r-events-set">
+              <legend>Which celebrations?</legend>
+              <div class="choice events">
+                <label><input type="checkbox" name="events" value="Betrothal, 25 Jan" checked> Betrothal &amp; reception <small>Mon 25 Jan</small></label>
+                <label><input type="checkbox" name="events" value="Wedding, 30 Jan" checked> Wedding &amp; reception <small>Sat 30 Jan</small></label>
+              </div>
+            </fieldset>
+            <div class="field" id="r-count-set"><label id="l-count">Number of guests, including you</label>
+              <div class="count" role="group" aria-labelledby="l-count"><button type="button" id="r-minus" aria-label="One fewer">&minus;</button><output id="r-count">1</output><button type="button" id="r-plus" aria-label="One more">+</button></div></div>
+            <div class="field"><label for="r-msg">A note for us <span style="text-transform:none;letter-spacing:0;font-weight:500;font-style:italic">(optional)</span></label><textarea id="r-msg" name="message"></textarea></div>
+            <p class="err" id="r-err" hidden></p>
+            <button type="submit" class="send">Send my reply</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="images/rings.jpg" alt="" loading="lazy">
+  <div class="s">Noyel &amp; Aneena</div>
+  <p>25 &amp; 30 January 2027 &middot; Kerala</p>
+</footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" id="lb-x" aria-label="Close">&times;</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  document.documentElement.classList.add('js');
+
+  /* reveal on scroll */
+  const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+  /* countdown: betrothal first, then the wedding (times in India Standard Time) */
+  const EVENTS = [
+    { at: new Date('2027-01-25T11:30:00+05:30'), lbl: 'Counting down to the <b>betrothal</b>' },
+    { at: new Date('2027-01-30T11:00:00+05:30'), lbl: 'Counting down to the <b>wedding</b>' }
+  ];
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now(), ev = EVENTS.find(e => e.at > now);
+    if (!ev) { $('c-lbl').innerHTML = 'Thank you for celebrating with us'; $('clock').hidden = true; return; }
+    $('c-lbl').innerHTML = ev.lbl;
+    let s = Math.floor((ev.at - now) / 1000);
+    $('c-d').textContent = Math.floor(s / 86400); s %= 86400;
+    $('c-h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+    $('c-m').textContent = pad(Math.floor(s / 60)); $('c-s').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* clip: still image for people who prefer less motion */
+  const clip = $('clip');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clip.removeAttribute('autoplay'); clip.pause(); }
+  else { const p = clip.play(); if (p) p.catch(() => {}); }
+
+  /* photo lightbox */
+  const lb = $('lb'), lbImg = $('lb-img');
+  function closeLb() { lb.hidden = true; lbImg.removeAttribute('src'); }
+  document.querySelectorAll('.tile[data-full]').forEach(t => t.addEventListener('click', () => {
+    lbImg.src = t.dataset.full; lbImg.alt = t.querySelector('img').alt; lb.hidden = false; $('lb-x').focus();
+  }));
+  $('lb-x').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  /* RSVP: each reply is sent to a Google Sheet through a small Google Apps Script web app,
+     so guests never leave the site. Paste the web app's /exec link below; until then the form only shows the thank-you. */
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycby6i-VS9cpIloThNVtGWEIel7Eimmv-E-VGuU1YEA5Hf3qJJs1DqW1reVvkCsSv2KuWgQ/exec';
+  let count = 1;
+  $('r-minus').onclick = () => { count = Math.max(1, count - 1); $('r-count').textContent = count; };
+  $('r-plus').onclick = () => { count = Math.min(15, count + 1); $('r-count').textContent = count; };
+  const syncComing = () => { const yes = $('r-yes').checked; $('r-events-set').hidden = !yes; $('r-count-set').hidden = !yes; };
+  $('r-yes').onchange = $('r-no').onchange = syncComing;
+  $('rsvp-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('r-name').value.trim(), phone = $('r-phone').value.trim(), yes = $('r-yes').checked;
+    const events = [...document.querySelectorAll('input[name="events"]:checked')].map(x => x.value);
+    const err = !name ? 'Please add your name.' : phone.replace(/\D/g, '').length < 8 ? 'Please add a phone number we can reach you on.' : (yes && !events.length) ? 'Please tick at least one celebration.' : '';
+    $('r-err').hidden = !err; $('r-err').textContent = err;
+    if (err) return;
+    let sent = false;
+    if (SHEET_URL) {
+      const body = new URLSearchParams({ name, phone, coming: yes ? 'Yes' : 'No', events: yes ? events.join(', ') : '', guests: yes ? String(count) : '0', message: $('r-msg').value.trim() });
+      try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body }); sent = true; } catch (x) { sent = false; }
+    }
+    const safe = name.replace(/[<>&"']/g, '');
+    $('rsvp-box').innerHTML = '<div class="thanks" role="status"><p class="eyebrow">Thank you, ' + safe + '</p>' +
+      '<p>' + (yes ? 'We can’t wait to celebrate with you' + (count > 1 ? ', all ' + count + ' of you' : '') + '.' : 'We’ll miss you, and thank you for letting us know.') + '</p>' +
+      (sent ? '' : '<p style="font-size:14px;margin-top:10px">(Preview only: this reply was not sent anywhere yet.)</p>') + '</div>';
+  });
+}
+</script>
+</body>
+</html>
