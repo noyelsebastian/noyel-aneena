@@ -97,6 +97,15 @@ h2 { margin: 4px 0 0; font-weight: 400; font-size: clamp(28px, 4vw, 38px); lette
 .lightbox img { max-height: 88vh; max-width: min(1100px, 100%); width: auto; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
 .lightbox button { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(247,243,236,.5); background: none; color: var(--cream); font-size: 26px; cursor: pointer; }
 
+/* ---------- families ---------- */
+.families { margin: 56px auto 0; max-width: 640px; text-align: center; }
+.families::before { content: ""; display: block; width: 60px; margin: 0 auto 26px; border-top: 1px solid var(--rule); }
+.families p { margin: 0; line-height: 1.7; }
+.fam-h { font-family: var(--script); font-size: 30px; color: var(--rust); margin-bottom: 8px !important; }
+.fam-n { font-size: 19px; }
+.fam-sep, .fam-hs { font-style: italic; color: var(--soft); }
+@media (max-width: 600px) { .fam-sep { display: none; } .fam-hs { display: block; font-size: 16px; } .families p + p { margin-top: 10px; } }
+
 /* ---------- rsvp ---------- */
 .rsvp-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; margin-top: 36px; align-items: start; }
 .rsvp-note p { margin: 0 0 14px; font-size: 20px; }
@@ -227,6 +236,11 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
         <button type="button" class="tile t-rings" data-full="images/rings.jpg"><img src="images/rings.jpg" alt="Aneena's hand with her ring, resting on Noyel's arm, with a bouquet" loading="lazy"></button>
       </div>
       -->
+      <div class="families rv">
+        <p class="fam-h">With warm regards,</p>
+        <p><span class="fam-n">Mr. Sebastian Joseph &amp; Mrs. Taji Leyon</span><span class="fam-sep"> &middot; </span><span class="fam-hs">Aniyara House</span></p>
+        <p><span class="fam-n">Mr. P.K. Kuriachan &amp; Mrs. Reena</span><span class="fam-sep"> &middot; </span><span class="fam-hs">Purayidathil House</span></p>
+      </div>
     </div>
   </section>
 
