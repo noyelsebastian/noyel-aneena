@@ -11,9 +11,9 @@
 <style>
 /* VOICE: tender, unhurried, like the Ivory Minimal invitation card.
    IDEA: a keepsake album that opens on the two of them, then the days, then a few pages of photos.
-   PICTURE: full-bleed photo of the couple; a live countdown; three photos, one of them a moving clip, right after the celebrations.
+   PICTURE: full-bleed photo of the couple; the celebrations (the photo strip after them is commented out for now).
    COLOUR and TYPE: ivory paper, warm ink, rust accent (matches the printed cards); Parisienne + Cormorant Garamond, as on the printed cards.
-   LAYOUT: hero → countdown strip → celebrations (with photos) → RSVP → footer. Single column below 800px. */
+   LAYOUT: hero → celebrations → RSVP → footer. Single column below 800px. */
 :root {
   color-scheme: light;
   --paper: #f4f2ee; --band: #ebe6dd; --rule: #d9c8b8; --ink: #3a3836; --soft: #64574d; --rust: #93553a; --rust-dk: #6a3a25;
@@ -177,18 +177,6 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
   </div>
 </header>
 
-<div class="count-band" aria-live="off">
-  <div class="wrap count-in">
-    <div class="count-lbl" id="c-lbl">Counting down to the <b>betrothal</b></div>
-    <div class="clock" id="clock">
-      <div class="unit"><b id="c-d">--</b><span>days</span></div>
-      <div class="unit"><b id="c-h">--</b><span>hours</span></div>
-      <div class="unit"><b id="c-m">--</b><span>minutes</span></div>
-      <div class="unit"><b id="c-s">--</b><span>seconds</span></div>
-    </div>
-  </div>
-</div>
-
 <main>
   <section class="band" id="celebrations" aria-labelledby="cel-h">
     <div class="wrap">
@@ -226,6 +214,7 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
           </div>
         </article>
       </div>
+      <!-- Photos after the celebrations: hidden for now. Remove these comment markers to bring them back.
       <div class="strip rv" aria-label="A few photos of us">
         <button type="button" class="tile t-laugh" data-full="images/laugh.jpg"><img src="images/laugh.jpg" alt="Noyel and Aneena laughing in a hug, holding roses" loading="lazy"></button>
         <div class="tile t-vid">
@@ -233,6 +222,7 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
         </div>
         <button type="button" class="tile t-rings" data-full="images/rings.jpg"><img src="images/rings.jpg" alt="Aneena's hand with her ring, resting on Noyel's arm, with a bouquet" loading="lazy"></button>
       </div>
+      -->
     </div>
   </section>
 
@@ -245,7 +235,7 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
       </div>
       <div class="rsvp-grid">
         <div class="rsvp-note rv">
-          <p class="by">Please reply by 15&nbsp;January&nbsp;2027.</p>
+          <p class="by">Please reply by 20&nbsp;January&nbsp;2027.</p>
           <p>Let us know which celebrations you can join. It takes less than a minute.</p>
         </div>
         <div id="rsvp-box" class="rv">
@@ -298,26 +288,9 @@ footer p { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transfo
   const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
 
-  /* countdown: betrothal first, then the wedding (times in India Standard Time) */
-  const EVENTS = [
-    { at: new Date('2027-01-25T11:30:00+05:30'), lbl: 'Counting down to the <b>betrothal</b>' },
-    { at: new Date('2027-01-30T11:00:00+05:30'), lbl: 'Counting down to the <b>wedding</b>' }
-  ];
-  const pad = n => String(n).padStart(2, '0');
-  function tick() {
-    const now = Date.now(), ev = EVENTS.find(e => e.at > now);
-    if (!ev) { $('c-lbl').innerHTML = 'Thank you for celebrating with us'; $('clock').hidden = true; return; }
-    $('c-lbl').innerHTML = ev.lbl;
-    let s = Math.floor((ev.at - now) / 1000);
-    $('c-d').textContent = Math.floor(s / 86400); s %= 86400;
-    $('c-h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
-    $('c-m').textContent = pad(Math.floor(s / 60)); $('c-s').textContent = pad(s % 60);
-  }
-  tick(); setInterval(tick, 1000);
-
   /* clip: still image for people who prefer less motion */
   const clip = $('clip');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clip.removeAttribute('autoplay'); clip.pause(); }
+  if (!clip) {} else if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clip.removeAttribute('autoplay'); clip.pause(); }
   else { const p = clip.play(); if (p) p.catch(() => {}); }
 
   /* photo lightbox */
